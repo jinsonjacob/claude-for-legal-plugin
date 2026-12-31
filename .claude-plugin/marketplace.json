@@ -16,6 +16,15 @@
       }
     },
     {
+      "name": "transactional-analysis",
+      "displayName": "Transactional Analysis",
+      "source": "./transactional-analysis",
+      "description": "Reviews agreements for missing provisions, extraneous language, and clauses that favor one party. Returns source-linked findings and suggested edits for each review.",
+      "author": {
+        "name": "Jinson Jacob"
+      }
+    },
+    {
       "name": "privacy-legal",
       "displayName": "Privacy Legal",
       "source": "./privacy-legal",
