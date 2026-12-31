@@ -242,7 +242,7 @@ Plugins are grouped by practice area. Where a plugin offers a cold-start intervi
 | Plugin | What it adds |
 |---|---|
 | **[commercial-legal](./commercial-legal)** | Playbook-aware review of vendor agreements, NDAs, and SaaS subscriptions. Amendment tracing. Renewal register with cancel-by alerts. Escalation routing. Stakeholder summaries. |
-| **[transactional-analysis](./transactional-analysis)** | Reviews agreements for missing clauses, extraneous language, and terms that favor one party. Run the reviews individually or get a combined report with charts and suggested edits. |
+| **[transactional-analysis](./transactional-analysis)** | Reviews agreements for missing clauses, extraneous language, and terms that favor one party. Produces individual or combined reports with charts and applies selected fixes with a change log. |
 | **[corporate-legal](./corporate-legal)** | M&A diligence with tabular review and citation-per-cell. Disclosure schedules, closing checklists, written consents, board minutes. Entity compliance tracker. Post-close integration. |
 | **[privacy-legal](./privacy-legal)** | Privacy triage (PIA vs DPIA vs proceed), PIA generation, DPA review as controller or processor, DSAR response. Policy monitor watches drift between policy and practice. |
 | **[product-legal](./product-legal)** | Launch review against house risk calibration. Marketing claims check. "Is this a problem?" triage for Slack questions. Feature risk assessment. |

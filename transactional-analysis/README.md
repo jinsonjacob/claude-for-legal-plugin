@@ -9,6 +9,7 @@ together. Each review cites the agreement and proposes edits.
 | `/transactional-analysis:missing-clause` | Find missing provisions or missing material elements and propose language to add. |
 | `/transactional-analysis:extraneous-clause` | Identify irrelevant, redundant, or obsolete clauses and suggest what to delete, consolidate, or narrow. |
 | `/transactional-analysis:pro-party` | Identify who benefits from material asymmetries and suggest how to retain, negotiate, or rebalance them. |
+| `/transactional-analysis:clause-remediation` | Apply selected fixes from any of the reviews and return a revised agreement or amendment schedule with a change log. |
 
 With the `claude-for-legal` marketplace added, install the plugin using
 `/plugin install transactional-analysis@claude-for-legal`. Attach the agreement
@@ -31,3 +32,11 @@ To try the plugin from a local checkout, run this from the repository root.
 ```bash
 claude --plugin-dir ./transactional-analysis
 ```
+
+After reviewing the findings, provide the current agreement and the review
+reports to `/transactional-analysis:clause-remediation`. For example,
+“Apply M1 and E2, and revise P1 from the Buyer's perspective.” It reconciles
+overlapping fixes, preserves the agreement's structure, and records the
+changes and open questions. The skill uses the available document tools for
+a revised copy, with tracked changes where supported, or supplies an amendment
+schedule when native editing is unavailable.

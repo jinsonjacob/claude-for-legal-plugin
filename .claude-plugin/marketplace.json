@@ -19,7 +19,7 @@
       "name": "transactional-analysis",
       "displayName": "Transactional Analysis",
       "source": "./transactional-analysis",
-      "description": "Reviews agreements for missing provisions, extraneous language, and clauses that favor one party. Provides individual reviews or a combined report with charts and suggested edits.",
+      "description": "Reviews agreements for missing provisions, extraneous language, and clauses that favor one party. Produces reports with charts and applies selected fixes to a revised agreement with a change log.",
       "author": {
         "name": "Jinson Jacob"
       }
