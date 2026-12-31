@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comprehensive transactional analysis</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #172930;
+    --muted: #485d62;
+    --line: #d5e0df;
+    --paper: #fff;
+    --background: #f1f6f5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--background); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+  main { width: min(72rem, calc(100% - 2rem)); margin: 0 auto; padding: 2.5rem 0; }
+  h1 { margin: 0; font: 700 clamp(2rem, 5vw, 3.25rem)/1.08 Georgia, serif; }
+  h2, h3 { margin: 0; line-height: 1.25; }
+  p { margin: .35rem 0 0; overflow-wrap: anywhere; }
+  .agreement { margin-top: .7rem; font-size: 1.2rem; }
+  .scope, .summary-note { color: var(--muted); }
+  .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 1rem; margin: 1.4rem 0 2rem; }
+  .chart { background: var(--paper); border: 1px solid var(--line); border-radius: .75rem; padding: 1rem; }
+  .chart h2 { font-size: 1rem; text-align: center; }
+  .donut { width: 8em; height: 8em; margin: .8rem auto; border-radius: 50%; display: grid; place-items: center; }
+  .donut span { display: grid; place-items: center; width: 3em; height: 3em; border-radius: 50%; background: var(--paper); font-size: 1.85rem; font-weight: 700; }
+  .legend { padding: 0; margin: 0; list-style: none; }
+  .legend li { display: flex; align-items: center; gap: .55rem; }
+  .legend strong { margin-left: auto; }
+  .swatch { display: inline-block; width: .75em; height: .75em; border-radius: 50%; }
+  .summary-note { min-height: 1.55em; font-size: .9rem; }
+  .findings { padding: 1.25rem 0; border-top: 1px solid var(--line); }
+  .finding { background: var(--paper); border: 1px solid var(--line); border-radius: .55rem; margin-top: .75rem; padding: 1rem; break-inside: avoid; }
+  .finding h3 { font-size: 1.05rem; }
+  .finding p { white-space: pre-line; }
+  .unresolved { margin-top: 1rem; }
+  li { overflow-wrap: anywhere; }
+  @media print {
+    body { background: white; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    main { width: 100%; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Comprehensive transactional analysis</h1>
+    <p class="agreement">$agreement</p>
+    <p class="scope"><strong>Scope</strong> $scope</p>
+    <p class="scope"><strong>Review basis</strong> $basis</p>
+    <p class="scope"><strong>Perspective</strong> $perspective</p>
+  </header>
+  <div class="charts" aria-label="Confirmed findings by category and impact">
+    $charts
+  </div>
+  $sections
+</main>
+</body>
+</html>
