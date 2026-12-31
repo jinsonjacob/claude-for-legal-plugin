@@ -1,0 +1,8 @@
+{
+  "name": "transactional-analysis",
+  "version": "1.0.0",
+  "description": "Reviews agreements for missing provisions, extraneous language, and clauses that favor one party. Returns source-linked findings and suggested edits for each review.",
+  "author": {
+    "name": "Jinson Jacob"
+  }
+}
