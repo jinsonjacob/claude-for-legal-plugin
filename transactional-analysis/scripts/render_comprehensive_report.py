@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Render the comprehensive review as a self-contained HTML report."""
+"""Render a transactional review as a self-contained HTML report."""
 
 import argparse
-from collections import Counter
 from html import escape
 import json
 from pathlib import Path
@@ -40,35 +39,34 @@ def read_review(reviews, category):
     ):
         raise ValueError(f"{location}.unresolved must be an array of non-empty strings")
 
-    validated = []
+    grouped = {impact: [] for impact in IMPACT_COLORS}
     for index, item in enumerate(findings):
         item_location = f"{location}.findings[{index}]"
         finding = {key: text_field(item, key, item_location) for key in FINDING_FIELDS}
-        if finding["impact"] not in IMPACT_COLORS:
+        impact = finding["impact"]
+        if impact not in grouped:
             raise ValueError(f"{item_location}.impact must be high, moderate, or low")
-        validated.append(finding)
+        grouped[impact].append(finding)
 
-    impact_order = {impact: index for index, impact in enumerate(IMPACT_COLORS)}
-    validated.sort(key=lambda finding: impact_order[finding["impact"]])
-    return validated, [item.strip() for item in unresolved]
+    return grouped, [item.strip() for item in unresolved]
 
 
-def render_chart(title, findings, unresolved_count):
-    counts = Counter(finding["impact"] for finding in findings)
-    total = len(findings)
+def render_chart(category, title, grouped, unresolved_count):
+    total = sum(len(findings) for findings in grouped.values())
     position = 0
     segments = []
     legend = []
     for impact, color in IMPACT_COLORS.items():
-        count = counts[impact]
+        count = len(grouped[impact])
         if count:
             start = position / total * 100
             position += count
             end = position / total * 100
             segments.append(f"{color} {start:.6f}% {end:.6f}%")
         legend.append(
-            f'<li><span aria-hidden="true" class="swatch" style="background:{color}"></span>'
-            f'{impact.capitalize()} impact <strong>{count}</strong></li>'
+            f'<li><a href="#{category}-{impact}">'
+            f'<span aria-hidden="true" class="swatch" style="background:{color}"></span>'
+            f'{impact.capitalize()} impact <strong>{count}</strong></a></li>'
         )
 
     fill = f"conic-gradient({', '.join(segments)})" if total else "#d5e0df"
@@ -81,47 +79,59 @@ def render_chart(title, findings, unresolved_count):
     )
 
 
-def render_findings(title, findings, unresolved):
-    cards = []
-    for finding in findings:
-        item = {key: escape(value) for key, value in finding.items()}
-        cards.append(
-            f'<article class="finding"><h3>{item["title"]}</h3>'
-            f'<p><strong>Impact</strong> {item["impact"].capitalize()}</p>'
-            f'<p><strong>Source</strong> {item["source"]}</p>'
-            f'<p><strong>Practical effect</strong> {item["effect"]}</p>'
-            f'<p><strong>Suggested improvement</strong> {item["improvement"]}</p></article>'
+def render_finding(finding):
+    item = {key: escape(value) for key, value in finding.items()}
+    return (
+        f'<article class="finding"><h4>{item["title"]}</h4>'
+        f'<p><strong>Source</strong> {item["source"]}</p>'
+        f'<p><strong>Practical effect</strong> {item["effect"]}</p>'
+        f'<p><strong>Suggested improvement</strong> {item["improvement"]}</p></article>'
+    )
+
+
+def render_findings(category, title, grouped, unresolved):
+    groups = []
+    for impact, findings in grouped.items():
+        content = "".join(map(render_finding, findings))
+        if not content:
+            content = f"<p>No confirmed {impact}-impact findings.</p>"
+        groups.append(
+            f'<section class="impact-group" id="{category}-{impact}" tabindex="-1">'
+            f'<h3>{impact.capitalize()} impact <span>({len(findings)})</span></h3>'
+            f'{content}</section>'
         )
-    content = "".join(cards) or "<p>No confirmed findings in the material reviewed.</p>"
+    content = "".join(groups)
     if unresolved:
         questions = "".join(f"<li>{escape(item)}</li>" for item in unresolved)
         content += f'<div class="unresolved"><h3>Open verification items</h3><ul>{questions}</ul></div>'
     return f'<section class="findings"><h2>{title}</h2>{content}</section>'
 
 
-def render_report(report):
+def render_report(report, category=None):
     if not isinstance(report, dict):
         raise ValueError("report must be a JSON object")
     metadata = {
         field: escape(text_field(report, field, "report"))
         for field in ("agreement", "scope", "basis", "perspective")
     }
+    categories = {category: CATEGORIES[category]} if category else CATEGORIES
     reviews = report.get("reviews")
-    if not isinstance(reviews, dict) or reviews.keys() != CATEGORIES.keys():
-        raise ValueError(f"reviews must contain exactly: {', '.join(CATEGORIES)}")
+    if not isinstance(reviews, dict) or reviews.keys() != categories.keys():
+        raise ValueError(f"reviews must contain exactly: {', '.join(categories)}")
 
     charts = []
     sections = []
-    for category, title in CATEGORIES.items():
-        findings, unresolved = read_review(reviews, category)
-        charts.append(render_chart(title, findings, len(unresolved)))
-        sections.append(render_findings(title, findings, unresolved))
+    for key, title in categories.items():
+        grouped, unresolved = read_review(reviews, key)
+        charts.append(render_chart(key, title, grouped, len(unresolved)))
+        sections.append(render_findings(key, title, grouped, unresolved))
+    report_title = f"{CATEGORIES[category]} review" if category else "Comprehensive transactional analysis"
     return Template(TEMPLATE.read_text(encoding="utf-8")).substitute(
-        **metadata, charts="\n".join(charts), sections="\n".join(sections)
+        **metadata, report_title=report_title, charts="\n".join(charts), sections="\n".join(sections)
     )
 
 
-def main():
+def main(category=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("review", type=Path, help="review JSON")
     parser.add_argument("output", type=Path, help="new HTML report path")
@@ -129,7 +139,7 @@ def main():
 
     try:
         report = json.loads(args.review.read_text(encoding="utf-8"))
-        html = render_report(report)
+        html = render_report(report, category=category)
         with args.output.open("x", encoding="utf-8") as output:
             output.write(html)
     except (OSError, ValueError) as error:

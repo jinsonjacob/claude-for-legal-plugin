@@ -17,3 +17,18 @@ Read [review context](../../references/review-context.md) and use the [missing-c
 4. Propose concise insertion or replacement language where the available terms support it. Identify open deal points as placeholders and note any definitions, cross-references, or schedules that need a conforming edit.
 
 Return a review scoped to the available material. If no gaps are identified, say so for that scope and list any unresolved sources.
+
+## Chart report
+
+Use the [impact and report guidance](references/report-guidance.md) to prepare
+this skill's review JSON in a private scratch location. Render a single-chart
+HTML report to the requested location or an unused `missing-clause-report.html` in the
+session's output directory.
+
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/render_report.py" "<review.json>" "<report.html>"
+```
+
+Return the HTML report and a short summary. Its High, Moderate, and Low impact
+labels jump to their findings and suggested improvements. If HTML generation is
+unavailable, return the same counts and findings inline using the report template.

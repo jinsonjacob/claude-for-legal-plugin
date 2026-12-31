@@ -17,3 +17,18 @@ Read [review context](../../references/review-context.md) and use the [extraneou
 4. Recommend deletion when the clause serves no identified function, consolidation when another provision can carry the necessary terms, or narrowing when part of the clause still applies. Include replacement wording where useful and list any affected references or definitions. If the answer turns on an open fact, state the proposed action conditional on that fact.
 
 Return only findings about deal relevance, redundancy, or obsolete text. If no candidates are found, report that result for the material reviewed.
+
+## Chart report
+
+Use the [impact and report guidance](references/report-guidance.md) to prepare
+this skill's review JSON in a private scratch location. Render a single-chart
+HTML report to the requested location or an unused `extraneous-clause-report.html` in the
+session's output directory.
+
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/render_report.py" "<review.json>" "<report.html>"
+```
+
+Return the HTML report and a short summary. Its High, Moderate, and Low impact
+labels jump to their findings and suggested improvements. If HTML generation is
+unavailable, return the same counts and findings inline using the report template.

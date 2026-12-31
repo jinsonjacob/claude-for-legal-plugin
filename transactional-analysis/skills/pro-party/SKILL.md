@@ -17,3 +17,18 @@ Read [review context](../../references/review-context.md) and use the [pro-party
 4. Recommend an appropriate response for the stated perspective. For a term adverse to the reviewer, propose a targeted edit, such as notice and an objection right, an objective trigger, a narrower carve-out, or reciprocal treatment where the parties' roles are comparable. For a term that benefits the reviewer, explain when to retain it and what a narrower fallback would preserve. If no side is stated, propose a balanced alternative. Mark deal inputs that require confirmation and include draft language when feasible.
 
 Return a review of material asymmetries in the available documents. If no such clauses are found, state the scope of that result.
+
+## Chart report
+
+Use the [impact and report guidance](references/report-guidance.md) to prepare
+this skill's review JSON in a private scratch location. Render a single-chart
+HTML report to the requested location or an unused `pro-party-report.html` in the
+session's output directory.
+
+```bash
+python3 "${CLAUDE_SKILL_DIR}/scripts/render_report.py" "<review.json>" "<report.html>"
+```
+
+Return the HTML report and a short summary. Its High, Moderate, and Low impact
+labels jump to their findings and suggested improvements. If HTML generation is
+unavailable, return the same counts and findings inline using the report template.
