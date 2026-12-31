@@ -20,10 +20,11 @@ For example, attach a vendor agreement and run
 The [review reference](./references/review-context.md) and [report templates](./assets/)
 are included in the plugin. You can start with the agreement alone.
 
-Use `/transactional-analysis:comprehensive-analysis` after attaching an
-agreement to get the combined report. The three charts count confirmed
-findings by practical impact. Open verification items appear separately.
-The HTML report renders locally with Python 3 and opens in a browser.
+Each individual review produces one donut chart. The comprehensive review
+puts all three charts in one report. Click **High impact**, **Moderate impact**,
+or **Low impact** to jump to the corresponding findings and suggested
+improvements. Open verification items appear separately from the confirmed
+counts. The HTML reports render locally with Python 3 and open in a browser.
 
 To try the plugin from a local checkout, run this from the repository root.
 

@@ -1,4 +1,4 @@
-# Comprehensive review report data
+# Transactional review report data
 
 The renderer accepts one UTF-8 JSON object. Use the same agreement scope for
 all categories. Enter one row for each distinct confirmed issue. Recommendations
@@ -17,8 +17,10 @@ its category and will stay out of the chart count.
 
 ## JSON example
 
-All top-level fields and review keys are required. Use empty arrays for a
-category with no findings or open verification items.
+All top-level fields are required. For a comprehensive report, include all
+three keys in `reviews` as shown below. For an individual report, include
+only that skill’s key. Use empty arrays when there are no findings or open
+verification items.
 
 ```json
 {

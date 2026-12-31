@@ -40,19 +40,20 @@ facts as open verification items in the relevant category.
 
 ## Build the report
 
-Read the [report data format](../../references/comprehensive-report-format.md).
+Read the [impact and report guidance](references/report-guidance.md).
 Classify confirmed findings by practical impact using that reference. Prepare
 the report JSON in a private scratch location and choose the user's requested
 destination or an unused `transactional-analysis-report.html` in the session's
 output directory. Run the bundled renderer with Python 3.
 
 ```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/render_comprehensive_report.py" "<review.json>" "<report.html>"
+python3 "${CLAUDE_SKILL_DIR}/scripts/render_report.py" "<review.json>" "<report.html>"
 ```
 
 Return the HTML report and a short summary of confirmed counts, priority
 improvements, and unresolved items. Each category gets its own donut showing
-confirmed findings by impact. Check that the counts match the findings and
+confirmed findings by impact. Each impact label jumps to its findings.
+Check that the counts match the findings and
 that each finding has an improvement. If HTML generation is unavailable,
 return the three categories with the same impact counts, findings, and
 improvements inline.
