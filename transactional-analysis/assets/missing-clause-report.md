@@ -7,6 +7,6 @@
 ## [Clause or material element]
 
 - **Status** [Missing clause / Missing element / Unable to verify]
-- **Basis and impact** [supporting requirement or contextual reason, relevant sections, and consequence]
-- **Suggested fix** [draft insertion or replacement, proposed location, and conforming edits]
+- **Basis and impact** [relevant section or requirement, who is affected, and the concrete deal consequence]
+- **Suggested fix** [draft wording and location, or specific options if a deal decision is needed, with conforming edits]
 - **Open points** [missing documents or terms to confirm]
